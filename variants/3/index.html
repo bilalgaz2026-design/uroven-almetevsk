@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Уровень — натяжные потолки в Альметьевске</title>
+  <meta name="description" content="Натяжные потолки в Альметьевске: матовый, сатиновый, глянцевый и парящий. Сравните фактуры, получите ориентир по цене и запишитесь на бесплатный замер.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Finlandica:wght@500;600;700&amp;family=Golos+Text:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../consultant.css">
+  <style>
+    :root {
+      --bg: #eff1ea;
+      --ink: #1b2522;
+      --muted: #596760;
+      --line: rgba(27, 37, 34, .17);
+      --accent: #1c7778;
+      --on-accent: #f6fbf7;
+      --font-display: "Golos Text", sans-serif;
+      --font-body: "Golos Text", sans-serif;
+      --font-label: "Finlandica", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 17px/1.5 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--accent); color: var(--on-accent); }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: clamp(18px, 2.3vw, 30px) max(20px, calc((100vw - 1320px) / 2)) 0;
+    }
+    .logo { font: 700 15px/1 var(--font-body); letter-spacing: .17em; }
+    .logo span { color: var(--accent); }
+    .place {
+      color: var(--muted);
+      font: 500 11px/1.3 var(--font-label);
+      letter-spacing: .06em;
+      text-align: right;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100svh - 70px);
+      padding: clamp(26px, 3.4vw, 54px) max(20px, calc((100vw - 1320px) / 2)) clamp(22px, 3vw, 42px);
+    }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.58fr) minmax(250px, .72fr);
+      align-items: end;
+      gap: clamp(24px, 5vw, 80px);
+      margin-bottom: clamp(24px, 4.2vh, 46px);
+    }
+    h1 {
+      margin: 0;
+      font: 700 clamp(55px, 8.3vw, 132px)/.88 var(--font-display);
+      letter-spacing: -.04em;
+      text-wrap: balance;
+    }
+    h1 span { display: block; }
+    .side { display: flex; flex-direction: column; align-items: flex-start; }
+    .side p {
+      margin: 0 0 22px;
+      max-width: 34ch;
+      color: var(--muted);
+      font-size: clamp(15px, 1.25vw, 18px);
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 48px;
+      padding: 0 17px 0 20px;
+      border: 0;
+      border-radius: 15px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font: 600 14px/1.2 var(--font-body);
+      cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .btn:hover { background: var(--ink); transform: translateY(-1px); }
+    .btn svg { width: 17px; height: 17px; }
+    .materials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(8px, 1.2vw, 16px);
+      flex: 1;
+      min-height: clamp(220px, 32vh, 330px);
+    }
+    .material {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 100%;
+      padding: clamp(15px, 2.2vw, 27px);
+      border: 1px solid rgba(27, 37, 34, .1);
+      border-radius: clamp(16px, 2vw, 24px);
+      overflow: hidden;
+    }
+    .material::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .matte { background: #d7e3d8; color: #16201d; }
+    .matte::before { background: radial-gradient(ellipse at 28% 10%, rgba(249, 252, 244, .95), transparent 58%); }
+    .satin { background: #e6e9dd; color: #1b2522; }
+    .satin::before { background: linear-gradient(118deg, rgba(255, 250, 235, .2) 8%, rgba(255, 255, 249, .85) 32%, rgba(191, 214, 206, .25) 56%, rgba(255, 249, 230, .68) 80%, rgba(178, 206, 199, .25) 100%); }
+    .gloss { background: #b6d5d0; color: #11201f; }
+    .gloss::before { background: linear-gradient(121deg, rgba(255, 255, 255, .12) 3%, rgba(236, 255, 251, .78) 24%, rgba(114, 173, 167, .5) 37%, rgba(231, 250, 244, .84) 52%, rgba(90, 147, 146, .3) 68%, rgba(237, 253, 248, .66) 84%, rgba(111, 171, 166, .35) 100%); }
+    .material > * { position: relative; z-index: 1; }
+    .material-kicker {
+      margin: 0 0 auto;
+      font: 600 12px/1.2 var(--font-label);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      opacity: .7;
+    }
+    .material h2 {
+      margin: 0 0 6px;
+      font: 700 clamp(22px, 2.6vw, 38px)/1 var(--font-body);
+      letter-spacing: -.03em;
+    }
+    .material p {
+      margin: 0 0 13px;
+      max-width: 25ch;
+      font-size: clamp(12px, 1vw, 14px);
+      line-height: 1.42;
+      opacity: .76;
+    }
+    .material-price { font: 600 14px/1.2 var(--font-body); }
+    .hero-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 18px;
+      color: var(--muted);
+      font: 500 11px/1.4 var(--font-label);
+      letter-spacing: .04em;
+    }
+    .hero-foot span:last-child { text-align: right; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media (max-width: 860px) {
+      .intro { grid-template-columns: 1fr; gap: 22px; align-items: start; }
+      h1 { font-size: clamp(54px, 12.5vw, 96px); }
+      .side { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px; }
+      .side p { margin-bottom: 0; }
+      .side .btn { justify-self: end; }
+    }
+    @media (max-width: 560px) {
+      .place { max-width: 120px; font-size: 10px; }
+      .hero { min-height: calc(100svh - 58px); padding-top: 30px; }
+      h1 { font-size: clamp(49px, 15.2vw, 72px); }
+      .side { display: flex; gap: 16px; }
+      .side p { margin-bottom: 0; font-size: 14px; }
+      .materials { min-height: 230px; }
+      .material { padding: 13px 9px; border-radius: 16px; }
+      .material-kicker { font-size: 9px; }
+      .material h2 { font-size: 17px; }
+      .material p { display: none; }
+      .material-price { font-size: 12px; }
+      .hero-foot { flex-direction: column; gap: 2px; font-size: 10px; }
+      .hero-foot span:last-child { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./index.html" aria-label="Уровень, главная">УРОВЕНЬ<span>.</span></a>
+    <span class="place">Альметьевск<br>натяжные потолки</span>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="intro">
+        <h1 id="hero-title"><span>Один потолок.</span><span>Три характера.</span></h1>
+        <div class="side">
+          <p>Матовый, сатиновый или глянцевый? Выберите настроение комнаты, а мы подскажем фактуру и посчитаем стоимость после замера.</p>
+          <button class="btn" type="button" data-consultant-open data-source="hero">Подобрать фактуру
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="materials" aria-label="Виды фактур натяжного потолка">
+        <article class="material matte">
+          <p class="material-kicker">Без бликов</p>
+          <h2>Матовый</h2>
+          <p>Спокойная ровная поверхность, как аккуратно окрашенный потолок. Не отвлекает внимание от интерьера.</p>
+          <div class="material-price">от 690 ₽/м²</div>
+        </article>
+        <article class="material satin">
+          <p class="material-kicker">Мягкий отблеск</p>
+          <h2>Сатиновый</h2>
+          <p>Перламутровый перелив добавляет комнате света и глубины. Не превращает потолок в зеркало.</p>
+          <div class="material-price">от 750 ₽/м²</div>
+        </article>
+        <article class="material gloss">
+          <p class="material-kicker">Больше света</p>
+          <h2>Глянцевый</h2>
+          <p>Отражает свет и зрительно увеличивает пространство. Хорошо работает в небольших комнатах.</p>
+          <div class="material-price">от 790 ₽/м²</div>
+        </article>
+      </div>
+      <div class="hero-foot">
+        <span>Парящие потолки со светом — тоже делаем.</span>
+        <span>Бесплатный замер. Цена после осмотра.</span>
+      </div>
+    </section>
+  </main>
+  <script src="../../consultant.js" defer></script>
+</body>
+</html>

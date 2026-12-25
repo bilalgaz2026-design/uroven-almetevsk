@@ -1,0 +1,224 @@
+/* Помощник по потолкам. Использует токены текущей страницы: --bg, --ink, --muted, --line, --accent, --on-accent, --font-body. */
+.consultant-launcher {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 11px 18px 11px 14px;
+  border: 1px solid var(--line, rgba(0, 0, 0, .18));
+  border-radius: 999px;
+  background: var(--ink, #141414);
+  color: var(--bg, #fff);
+  font: 600 14px/1.1 var(--font-body, sans-serif);
+  cursor: pointer;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .2);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(.96);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .2s ease, visibility .2s ease;
+}
+.consultant-launcher.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+.consultant-launcher.is-visible:hover { transform: translateY(-2px) scale(1); box-shadow: 0 20px 46px rgba(0, 0, 0, .25); }
+.consultant-launcher:active { transform: translateY(0); }
+.consultant-launcher svg { width: 20px; height: 20px; flex: none; }
+
+.consultant-dialog {
+  width: min(480px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100svh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: transparent;
+  color: var(--ink, #141414);
+  overflow: visible;
+}
+.consultant-dialog::backdrop { background: rgba(11, 13, 12, .62); }
+.consultant-dialog[open] { animation: consultant-in .24s cubic-bezier(.2, .8, .2, 1); }
+.consultant-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 24px);
+  overflow: hidden;
+  border: 1px solid var(--line, rgba(0, 0, 0, .16));
+  border-radius: 26px;
+  background: var(--bg, #fff);
+}
+.consultant-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 20px 10px;
+}
+.consultant-title {
+  margin: 0;
+  font: 600 17px/1.2 var(--font-body, sans-serif);
+  color: var(--ink, #141414);
+}
+.consultant-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -4px -4px 0 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink, #141414);
+  cursor: pointer;
+}
+.consultant-close:hover { border-color: var(--line, rgba(0, 0, 0, .15)); }
+.consultant-close svg { width: 18px; height: 18px; }
+.consultant-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 0 20px 4px;
+}
+.consultant-progress span {
+  height: 3px;
+  border-radius: 99px;
+  background: var(--line, rgba(0, 0, 0, .12));
+}
+.consultant-progress span.is-done { background: var(--accent, #1e7f86); }
+.consultant-body {
+  min-height: 315px;
+  padding: 10px 20px 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line, rgba(0, 0, 0, .2)) transparent;
+}
+.consultant-question {
+  margin: 0 0 6px;
+  font: 600 clamp(22px, 5vw, 27px)/1.13 var(--font-display, var(--font-body, sans-serif));
+  letter-spacing: -.02em;
+  color: var(--ink, #141414);
+  text-wrap: balance;
+}
+.consultant-hint {
+  margin: 0 0 16px;
+  color: var(--muted, #666);
+  font: 400 14px/1.45 var(--font-body, sans-serif);
+}
+.consultant-options { display: grid; gap: 8px; }
+.consultant-option {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line, rgba(0, 0, 0, .15));
+  border-radius: 15px;
+  background: transparent;
+  color: var(--ink, #141414);
+  font: 500 15px/1.3 var(--font-body, sans-serif);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .14s ease, background .14s ease;
+}
+.consultant-option small {
+  color: var(--muted, #666);
+  font: 400 12.5px/1.35 var(--font-body, sans-serif);
+}
+.consultant-option:hover,
+.consultant-option:focus-visible { border-color: var(--accent, #1e7f86); background: color-mix(in srgb, var(--accent, #1e7f86) 8%, var(--bg, #fff)); }
+.consultant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+.consultant-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink, #141414);
+  font: 500 13px/1.2 var(--font-body, sans-serif);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink, #141414) 32%, transparent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.consultant-link svg { width: 15px; height: 15px; }
+.consultant-link:hover { color: var(--accent, #1e7f86); }
+.consultant-reco-label {
+  margin: 0 0 7px;
+  color: var(--accent, #1e7f86);
+  font: 600 12px/1.2 var(--font-body, sans-serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.consultant-context {
+  margin: 0 0 12px;
+  color: var(--muted, #555);
+  font: 500 12.5px/1.4 var(--font-body, sans-serif);
+}
+.consultant-why {
+  margin: 0 0 12px;
+  color: var(--ink, #141414);
+  font: 500 14px/1.45 var(--font-body, sans-serif);
+}
+.consultant-result h3 {
+  margin: 0 0 8px;
+  font: 600 clamp(28px, 6vw, 38px)/1.02 var(--font-display, var(--font-body, sans-serif));
+  letter-spacing: -.025em;
+  color: var(--ink, #141414);
+  text-wrap: balance;
+}
+.consultant-desc { margin: 0 0 14px; color: var(--muted, #555); font: 400 14.5px/1.55 var(--font-body, sans-serif); }
+.consultant-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; margin: 0 0 5px; color: var(--ink, #141414); }
+.consultant-price strong { font: 600 27px/1.1 var(--font-display, var(--font-body, sans-serif)); letter-spacing: -.02em; }
+.consultant-price span { color: var(--muted, #555); font: 400 12.5px/1.3 var(--font-body, sans-serif); }
+.consultant-fine { margin: 0 0 19px; color: var(--muted, #555); font: 400 12.5px/1.4 var(--font-body, sans-serif); }
+.consultant-channels-label { margin: 0 0 9px; color: var(--ink, #141414); font: 600 14px/1.3 var(--font-body, sans-serif); }
+.consultant-channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.consultant-channel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 74px;
+  padding: 10px 6px;
+  border: 1px solid var(--line, rgba(0, 0, 0, .15));
+  border-radius: 15px;
+  background: transparent;
+  color: var(--ink, #141414);
+  font: 500 12px/1.2 var(--font-body, sans-serif);
+  cursor: pointer;
+  transition: border-color .14s ease, background .14s ease;
+}
+.consultant-channel svg { width: 23px; height: 23px; }
+.consultant-channel:hover { border-color: var(--accent, #1e7f86); background: color-mix(in srgb, var(--accent, #1e7f86) 8%, var(--bg, #fff)); }
+.consultant-status { min-height: 20px; margin: 10px 0 0; color: var(--muted, #555); font: 400 12.5px/1.45 var(--font-body, sans-serif); }
+.consultant-status strong { color: var(--ink, #141414); font-weight: 600; }
+.consultant-result .consultant-actions { margin-top: 12px; }
+@keyframes consultant-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 480px) {
+  .consultant-launcher { width: 54px; height: 54px; padding: 0; justify-content: center; gap: 0; border-radius: 50%; }
+  .consultant-launcher span { display: none; }
+  .consultant-launcher svg { width: 22px; height: 22px; }
+  .consultant-dialog { width: calc(100vw - 16px); max-height: calc(100svh - 16px); border-radius: 22px; }
+  .consultant-shell { max-height: calc(100svh - 16px); border-radius: 22px; }
+  .consultant-head { padding: 17px 17px 8px; }
+  .consultant-progress { padding-left: 17px; padding-right: 17px; }
+  .consultant-body { padding: 10px 17px 18px; min-height: 300px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .consultant-dialog[open] { animation: none; }
+  .consultant-launcher { transition: none; }
+}
