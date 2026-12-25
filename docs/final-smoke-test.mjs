@@ -15,7 +15,7 @@ if (!pw) throw new Error('Playwright не загружен. Запустите �
 
 const { launchBrowser } = await import(pathToFileURL('C:/Users/Asus/.agents/skills/nurtech-sayt/scripts/lib/npx-module.mjs').href);
 const browser = await launchBrowser(pw);
-const base = 'http://127.0.0.1:4173/';
+const base = process.env.SITE_URL || 'http://127.0.0.1:4173/';
 let failed = 0;
 
 async function scrollThrough(page) {
