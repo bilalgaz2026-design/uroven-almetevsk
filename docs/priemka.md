@@ -1,4 +1,4 @@
-# Приёмка по методичке — 25.12.2026, 13:15:57
+# Приёмка по методичке — 25.12.2026, 13:19:03
 
 Живая проверка: да
 
@@ -63,15 +63,14 @@ C:\Users\Asus\Downloads\altymetevsk-potolki\shots\uroven-almetevsk-index-desktop
 ```
 Lighthouse — https://bilalgaz2026-design.github.io/uroven-almetevsk/ (телефон, мобильная сеть)
 
-✓ Скорость: 89 (цель 80)
+✓ Скорость: 90 (цель 80)
 ✓ Доступность: 100 (цель 90)
 ✓ Лучшие практики: 100 (цель 90)
 ! SEO: 66 (цель 90)
 
 Что исправить первым:
-- Minimize main-thread work (2.6 s) [mainthread-work-breakdown]
-- Largest Contentful Paint element (3,550 ms) [largest-contentful-paint-element]
-- Eliminate render-blocking resources (Est savings of 750 ms) [render-blocking-resources]
+- Largest Contentful Paint element (3,460 ms) [largest-contentful-paint-element]
+- Eliminate render-blocking resources (Est savings of 600 ms) [render-blocking-resources]
 - Properly size images (Est savings of 351 KiB) [uses-responsive-images]
     <img src="images/interior-gloss-ceiling.webp" width="1600" height="1053" alt="Современная гостиная с глянцевым потолком и встроенными светил
     <img src="images/interior-living-room.webp" width="1600" height="1029" alt="Светлая гостиная с белым потолком, скрытой подсветкой и встроенн
@@ -80,10 +79,11 @@ Lighthouse — https://bilalgaz2026-design.github.io/uroven-almetevsk/ (теле
 - Use efficient cache lifetimes (Est savings of 369 KiB) [cache-insight]
 - Improve image delivery (Est savings of 373 KiB) [image-delivery-insight]
 - Network dependency tree [network-dependency-tree-insight]
-- Render blocking requests (Est savings of 720 ms) [render-blocking-insight]
+- Render blocking requests (Est savings of 760 ms) [render-blocking-insight]
+- Minimize main-thread work (2.5 s) [mainthread-work-breakdown]
 - Serve static assets with an efficient cache policy (7 resources found) [uses-long-cache-ttl]
 
-Первый экран: 3.6 s, сдвиги вёрстки: 0.003, вес страницы: Total size was 521 KiB
+Первый экран: 3.5 s, сдвиги вёрстки: 0.037, вес страницы: Total size was 521 KiB
 ```
 
 ## Глазами (агент смотрит скриншоты и отмечает)
