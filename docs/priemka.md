@@ -1,4 +1,4 @@
-# Приёмка по методичке — 25.12.2026, 12:17:26
+# Приёмка по методичке — 25.12.2026, 13:15:57
 
 Живая проверка: да
 
@@ -53,37 +53,37 @@
 ## Скриншоты
 
 ```
-C:\Users\Asus\Downloads\altymetevsk-potolki\shots\index-phone.png
-C:\Users\Asus\Downloads\altymetevsk-potolki\shots\index-tablet.png
-C:\Users\Asus\Downloads\altymetevsk-potolki\shots\index-desktop.png
+C:\Users\Asus\Downloads\altymetevsk-potolki\shots\uroven-almetevsk-index-phone.png
+C:\Users\Asus\Downloads\altymetevsk-potolki\shots\uroven-almetevsk-index-tablet.png
+C:\Users\Asus\Downloads\altymetevsk-potolki\shots\uroven-almetevsk-index-desktop.png
 ```
 
 ## Скорость и доступность (Lighthouse)
 
 ```
-Lighthouse — http://127.0.0.1:4173/ (телефон, мобильная сеть)
+Lighthouse — https://bilalgaz2026-design.github.io/uroven-almetevsk/ (телефон, мобильная сеть)
 
 ✓ Скорость: 89 (цель 80)
 ✓ Доступность: 100 (цель 90)
 ✓ Лучшие практики: 100 (цель 90)
-! SEO: 63 (цель 90)
+! SEO: 66 (цель 90)
 
 Что исправить первым:
-- Largest Contentful Paint element (3,650 ms) [largest-contentful-paint-element]
-- Eliminate render-blocking resources (Est savings of 880 ms) [render-blocking-resources]
-- Enable text compression (Est savings of 54 KiB) [uses-text-compression]
+- Minimize main-thread work (2.6 s) [mainthread-work-breakdown]
+- Largest Contentful Paint element (3,550 ms) [largest-contentful-paint-element]
+- Eliminate render-blocking resources (Est savings of 750 ms) [render-blocking-resources]
 - Properly size images (Est savings of 351 KiB) [uses-responsive-images]
     <img src="images/interior-gloss-ceiling.webp" width="1600" height="1053" alt="Современная гостиная с глянцевым потолком и встроенными светил
     <img src="images/interior-living-room.webp" width="1600" height="1029" alt="Светлая гостиная с белым потолком, скрытой подсветкой и встроенн
     <img src="images/interior-kitchen.webp" width="1600" height="1067" alt="Светлая кухня с белым потолком и подвесными светильниками">
 - Page is blocked from indexing [is-crawlable]
-- Use efficient cache lifetimes (Est savings of 437 KiB) [cache-insight]
+- Use efficient cache lifetimes (Est savings of 369 KiB) [cache-insight]
 - Improve image delivery (Est savings of 373 KiB) [image-delivery-insight]
 - Network dependency tree [network-dependency-tree-insight]
-- Render blocking requests (Est savings of 1,020 ms) [render-blocking-insight]
-- Minimize main-thread work (2.1 s) [mainthread-work-breakdown]
+- Render blocking requests (Est savings of 720 ms) [render-blocking-insight]
+- Serve static assets with an efficient cache policy (7 resources found) [uses-long-cache-ttl]
 
-Первый экран: 3.6 s, сдвиги вёрстки: 0, вес страницы: Total size was 575 KiB
+Первый экран: 3.6 s, сдвиги вёрстки: 0.003, вес страницы: Total size was 521 KiB
 ```
 
 ## Глазами (агент смотрит скриншоты и отмечает)
